@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: excel-to-word
+    runtime: java
+    buildCommand: mvn clean package -DskipTests
+    startCommand: java -jar target/excel-web-1.0.0.jar --server.address=0.0.0.0
+    envVars:
+      - key: JAVA_OPTS
+        value: -Xmx512m
+      - key: SERVER_PORT
+        value: 10000
